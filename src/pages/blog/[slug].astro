@@ -16,7 +16,7 @@ const formattedDate = new Intl.DateTimeFormat("en", {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(entry.data.pubDate);
-const wordCount = entry.body.trim().split(/\s+/).filter(Boolean).length;
+const wordCount = (entry.body ?? "").trim().split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 220));
 const layoutProps = {
   title: entry.data.title,
