@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="IDIOT AT CODING"
+  description="Frontend development, creative experiments, and the details that make digital experiences work."
+>
+  <section class="grid min-h-[68vh] content-center gap-8 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+    <div class="max-w-3xl">
+      <p class="mb-6 font-brand-mono text-xs font-medium uppercase tracking-[0.16em] text-brand-secondary">Frontend · Experiments · Internet culture</p>
+      <h1 class="font-brand-display text-5xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl">
+        Make things.<br />
+        Break things.<br />
+        Understand things.<br />
+        <span class="text-brand-accent">Repeat.</span>
+      </h1>
+      <p class="mt-8 max-w-2xl text-lg leading-relaxed text-brand-text-secondary">
+        A place to explore frontend development, creative experiments, and the details behind digital experiences — without pretending the process is always clean.
+      </p>
+      <a href="/blog/" class="mt-9 inline-flex items-center gap-3 border-b-2 border-brand-accent pb-1 font-semibold no-underline">
+        Read the notes <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="hidden border border-brand-border p-8 md:block" aria-hidden="true">
+      <img src="/favicon.svg" width="112" height="112" alt="" />
+      <p class="mt-5 font-brand-mono text-xs text-brand-muted">status: curious</p>
+      <p class="font-brand-mono text-xs text-brand-accent">error ≠ failure</p>
+    </div>
+  </section>
+  <section class="border-t border-brand-border py-12">
+    <p class="max-w-2xl text-sm leading-relaxed text-brand-muted">
+      The useful part is understanding why something works, why it breaks, and what the details can teach us. No guru act. No portfolio theatre. Just the work and the thinking behind it.
+    </p>
+  </section>
+</BaseLayout>
