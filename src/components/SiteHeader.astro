@@ -8,7 +8,7 @@ const navigation = [
 <header class="border-b border-brand-border">
   <div class="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-6 py-5">
     <a class="flex items-center gap-3 no-underline" href="/" aria-label="IDIOT AT CODING home">
-      <img src="/favicon.svg" width="32" height="32" alt="" />
+      <img src="/brand/assets/mark.svg" width="40" height="40" alt="" data-brand-mark />
       <span class="font-brand-heading text-sm font-bold tracking-[0.12em]">IDIOT AT CODING</span>
     </a>
     <div class="flex items-center gap-4">
@@ -39,6 +39,8 @@ const navigation = [
     }
 
     const isDark = nextTheme === "dark";
+    const brandMark = document.querySelector<HTMLImageElement>("[data-brand-mark]");
+    if (brandMark) brandMark.src = isDark ? "/brand/assets/mark-dark.svg" : "/brand/assets/mark.svg";
     toggle.textContent = isDark ? "Light" : "Dark";
     toggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
 
@@ -47,6 +49,8 @@ const navigation = [
   });
 
   const currentTheme = document.documentElement.dataset.theme === "dark";
+  const brandMark = document.querySelector<HTMLImageElement>("[data-brand-mark]");
+  if (brandMark && currentTheme) brandMark.src = "/brand/assets/mark-dark.svg";
   if (toggle) {
     toggle.textContent = currentTheme ? "Light" : "Dark";
     toggle.setAttribute("aria-label", `Switch to ${currentTheme ? "light" : "dark"} theme`);
