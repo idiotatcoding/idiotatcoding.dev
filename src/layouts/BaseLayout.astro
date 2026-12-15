@@ -22,6 +22,19 @@ const pageTitle = title === "IDIOT AT CODING" ? title : `${title} — IDIOT AT C
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={Astro.url.href} />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("iatc-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+            ? savedTheme
+            : prefersDark ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
   </head>
   <body class="bg-brand-background text-brand-text">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brand-surface focus:p-3">Skip to content</a>
