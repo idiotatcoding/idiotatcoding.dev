@@ -1,69 +1,68 @@
-# Preparación del despliegue en Cloudflare
+# Despliegue temporal en Cloudflare Workers
 
-Guía interna. No equivale a una autorización para crear recursos ni publicar en producción.
+Guía interna. El alcance autorizado actualmente es crear y publicar el Worker `idiotatcoding-dev` únicamente en su URL temporal `workers.dev`.
 
-## Arquitectura prevista
+## Alcance autorizado
+
+- Crear el Worker `idiotatcoding-dev`.
+- Publicar los archivos estáticos generados por Astro desde `dist/`.
+- Habilitar el endpoint `workers.dev` de ese Worker.
+- Desplegar manualmente desde GitHub Actions, usando la rama `main`.
+
+Queda fuera de este alcance: asociar `idiotatcoding.dev`, crear rutas o dominios personalizados, modificar DNS, nameservers o correo, crear proyectos Pages, o cambiar otros recursos Cloudflare.
+
+## Arquitectura
 
 - Aplicación: Astro con generación estática.
 - Salida: `dist/`.
 - Plataforma: Cloudflare Workers Static Assets.
-- Configuración declarada: `wrangler.jsonc`.
-- Nombre previsto del Worker: `idiotatcoding-dev`.
-- Dominio canónico previsto: `https://idiotatcoding.dev`.
+- Configuración: `wrangler.jsonc`.
+- Nombre del Worker: `idiotatcoding-dev`.
+- Wrangler: versión fijada en el workflow para que la publicación sea reproducible.
 
-El proyecto no necesita un adaptador de servidor de Astro: el contenido se genera durante el build y se sirve como archivos estáticos.
+## Requisitos de autenticación
 
-## Estado de infraestructura verificado
+El workflow usa un secreto de repositorio llamado `CLOUDFLARE_API_TOKEN`. Nunca guardar el token en el código, archivos de configuración, issues o logs.
 
-En la última auditoría de solo lectura no había Workers, proyectos Pages, dominios de Worker ni rutas de zona configurados para este sitio. La zona DNS existía, pero no tenía registros. No se ha desplegado nada ni se han creado asociaciones de dominio.
+Para la primera publicación, el token debe tener el rol **Workers Admin** a nivel de producto en la cuenta Cloudflare correspondiente. Cloudflare exige Admin para crear un Worker nuevo; Editor basta para desplegar un Worker ya existente. No conceder permisos de Zone ni Workers Routes: el workflow no debe configurar dominios personalizados ni rutas.
 
-Volver a consultar el estado antes de ejecutar cualquier cambio: la infraestructura puede haber cambiado desde esta auditoría.
+Después de crear el Worker, conviene reemplazar el token por otro limitado al rol **Workers Editor** y al recurso `idiotatcoding-dev`, si Cloudflare permite esa asignación en la cuenta. Revocar el token inicial de Admin después de comprobar el nuevo.
 
-## Preparación previa
+## Configuración inicial manual
 
-1. Confirmar que la rama `main` contiene los cambios que se quieren publicar.
-2. Exigir CI verde para el commit exacto.
-3. Ejecutar localmente `npm run check` y `npm run build`.
-4. Revisar el contenido de `dist/`, especialmente las páginas de inicio, Writing, 404, RSS, sitemap, robots y los recursos de marca.
-5. Revisar la configuración de Wrangler y confirmar que apunta únicamente a `./dist`.
-6. Confirmar la cuenta Cloudflare y el destino antes de autenticar Wrangler.
-7. Hacer una simulación de despliegue y revisar el resumen de recursos que Wrangler pretende modificar.
+1. En Cloudflare, abrir **My Profile → API Tokens → Create Token → Custom**.
+2. Añadir únicamente **Account → Workers → Admin** para la cuenta que contiene el Worker.
+3. No añadir permisos de Zone, DNS, Workers Routes, Pages, R2, KV ni otros productos.
+4. Copiar el token una sola vez. No compartirlo en el chat.
+5. En GitHub, abrir **Settings → Secrets and variables → Actions → New repository secret**.
+6. Crear el secreto `CLOUDFLARE_API_TOKEN` con el valor del token.
+7. Abrir **Actions → Deploy to workers.dev → Run workflow**, seleccionar `main` y ejecutar.
+8. El workflow vuelve a ejecutar `npm run check`, genera `dist/`, valida la configuración con `wrangler deploy --dry-run` y, si todo pasa, despliega el Worker.
 
-No continuar si Wrangler detecta recursos existentes que no estén contemplados en el plan aprobado.
+El identificador de cuenta está definido en el workflow y no es un secreto. El token sí es secreto y no debe exponerse.
 
-## Secuencia de publicación — requiere aprobación explícita
+## Verificación posterior
 
-La publicación en producción, la creación del Worker y la asociación del dominio son cambios externos. No ejecutar estos pasos hasta recibir autorización explícita.
+- Confirmar en Cloudflare que solo se creó el Worker `idiotatcoding-dev`.
+- Confirmar que no se crearon Custom Domains ni Routes.
+- Confirmar que los registros DNS siguen sin cambios.
+- Abrir la URL `workers.dev` que muestre Wrangler en el job y probar inicio, navegación, 404, fuentes, favicon, RSS, sitemap y robots.
+- Revisar la ejecución y conservar el commit desplegado.
+- No asociar `idiotatcoding.dev` hasta recibir una autorización específica para esa operación.
 
-Una vez autorizados y con Wrangler instalado y autenticado en la cuenta correcta:
-
-1. Ejecutar el build y revisar los artefactos.
-2. Ejecutar el dry run de Wrangler y revisar el resultado.
-3. Confirmar nombre, cuenta, compatibilidad y directorio de assets.
-4. Desplegar el Worker de acuerdo con el plan aprobado.
-5. Verificar primero la URL de prueba de Workers.
-6. Comprobar navegación, rutas inexistentes, tema claro/oscuro, fuentes, favicon, metadatos, RSS, sitemap y cabeceras.
-7. Asociar el dominio personalizado solo después de comprobar el Worker y con autorización específica.
-8. Verificar HTTPS, redirección canónica y DNS público.
-9. Registrar el identificador de versión y el procedimiento de reversión.
-
-## Límites de seguridad
+## Límites operativos
 
 - No cambiar nameservers.
-- No añadir, editar ni borrar registros DNS, incluidos A, AAAA, CNAME, MX, TXT, SPF, DKIM o DMARC, sin autorización explícita.
-- No configurar Email Routing como parte del despliegue web.
-- No crear secretos ni variables de entorno que no sean necesarias para el sitio estático.
-- No habilitar un workflow de despliegue automático hasta que exista una configuración de producción aprobada y se hayan definido los permisos mínimos.
-- No asumir que una configuración local de Wrangler refleja el estado real de Cloudflare.
-- Mantener la publicación separada de CI: el workflow actual valida y compila, pero no despliega.
+- No añadir, editar ni borrar registros DNS (A, AAAA, CNAME, MX, TXT, SPF, DKIM o DMARC).
+- No configurar Email Routing.
+- No crear secretos de aplicación o variables de entorno que no necesite el sitio estático.
+- El workflow de despliegue es manual (`workflow_dispatch`); CI normal no publica.
+- No añadir `routes`, `custom_domains` ni configuración de zona a Wrangler.
+- Si el dry run indica cambios fuera del Worker y sus assets, detenerse y revisar antes de desplegar.
 
 ## Criterios de aceptación
 
-- CI verde en el commit a publicar.
-- Build reproducible.
-- Sitio accesible por HTTPS en el dominio aprobado.
-- Canonical y metadatos sociales correctos.
-- Rutas de blog, 404, RSS, sitemap y robots verificadas.
-- Tema y navegación funcionales en móvil y escritorio.
-- Sin errores de consola ni recursos estáticos fallidos.
-- Sin cambios DNS no autorizados.
+- CI y comprobaciones del workflow verdes.
+- Worker disponible en HTTPS mediante `workers.dev`.
+- Sitio, navegación, 404, RSS, sitemap, robots, fuentes y favicon verificados.
+- Sin cambios DNS, correo, nameservers, rutas o dominios personalizados.
