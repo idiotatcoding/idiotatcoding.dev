@@ -193,6 +193,7 @@ a:hover {
 
 .prose :where(s, del) {
   color: var(--color-text-secondary);
+  text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
 }
 
@@ -325,7 +326,6 @@ a:hover {
 
 .prose :where(img) {
   display: block;
-  display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -430,8 +430,8 @@ a:hover {
 /* Footnotes are quiet inline annotations, visually distinct from blockquotes. */
 .prose .footnote-note {
   margin-block: -0.35rem 1.5rem;
-  padding: 0.15rem 0 0.15rem 0.85rem;
-  border-inline-start: 2px solid var(--color-border);
+  padding: 0.15rem 0;
+  border: 0;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: var(--text-small);
