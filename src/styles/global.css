@@ -368,16 +368,12 @@ a:hover {
   margin-block-end: 0;
 }
 
-/* Tables keep their native semantics; only the outer region scrolls. */
+/* Tables retain native semantics and fit the article column on every screen. */
 .prose .table-scroll {
   width: 100%;
+  min-width: 0;
   max-width: 100%;
   margin-block: 1.75rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-muted) var(--color-surface);
 }
 
 .prose .table-scroll:focus-visible {
@@ -386,8 +382,9 @@ a:hover {
 }
 
 .prose .table-scroll > table {
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   border-spacing: 0;
   font-size: var(--text-small);
@@ -395,12 +392,13 @@ a:hover {
 }
 
 .prose .table-scroll :where(th, td) {
-  min-width: 7rem;
+  min-width: 0;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--color-border);
   text-align: start;
   vertical-align: top;
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .prose .table-scroll :where(th) {
@@ -524,8 +522,7 @@ a:hover {
   }
 
   .prose .table-scroll :where(th, td) {
-    min-width: 6.5rem;
-    padding: 0.6rem 0.7rem;
+    padding: 0.4rem 0.45rem;
   }
 }
 
