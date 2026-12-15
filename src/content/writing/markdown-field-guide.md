@@ -2,6 +2,7 @@
 title: "A Practical Field Guide to Markdown in This Blog"
 description: "A visual reference to the Markdown syntax supported by this blog, from headings and text formatting to lists, links, tables, images, and code."
 pubDate: 2026-12-15
+updatedDate: 2026-12-15
 draft: false
 tags:
   - Markdown
