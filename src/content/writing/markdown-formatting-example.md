@@ -126,13 +126,13 @@ The disclosure works with the browser's built-in interaction and remains usable 
 
 Markdown image syntax is concise:
 
-![A descriptive image alt text](https://example.com/image.jpg)
+![Close-up photograph of an electronic circuit board](https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80)
 
 For more control over a caption, use semantic HTML:
 
 <figure>
-  <img src="https://example.com/image.jpg" alt="A descriptive image alt text">
-  <figcaption>A short caption explaining what the image shows.</figcaption>
+  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80" alt="Close-up photograph of an electronic circuit board">
+  <figcaption>A close-up view of electronic components on a circuit board.</figcaption>
 </figure>
 
 Replace the example URL with an actual image URL before using it in a published article. Always provide meaningful alternative text.
