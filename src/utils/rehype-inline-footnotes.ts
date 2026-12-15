@@ -1,4 +1,4 @@
-import type { Element, Root, RootContent } from "hast";
+import type { Element, Root } from "hast";
 
 function visit(
   node: Root | Element,
@@ -56,15 +56,22 @@ export default function rehypeInlineFootnotes() {
       if (referencedIds.size === 0) return;
 
       const siblings = parent.children;
-      const paragraphIndex = siblings.indexOf(paragraph as RootContent);
+      let paragraphIndex = -1;
+      for (let index = 0; index < siblings.length; index += 1) {
+        if (siblings[index] === paragraph) {
+          paragraphIndex = index;
+          break;
+        }
+      }
       if (paragraphIndex < 0) return;
 
-      const notes = [...referencedIds].map((id) => {
+      const notes: Element[] = [];
+      for (const id of referencedIds) {
         const footnote = footnotes.get(id);
-        if (!footnote) return null;
+        if (!footnote) continue;
 
-        return {
-          type: "element" as const,
+        notes.push({
+          type: "element",
           tagName: "aside",
           properties: {
             id,
@@ -73,8 +80,8 @@ export default function rehypeInlineFootnotes() {
             ariaLabel: "Footnote",
           },
           children: footnote.children,
-        } satisfies Element;
-      }).filter((note): note is Element => note !== null);
+        });
+      }
 
       siblings.splice(paragraphIndex + 1, 0, ...notes);
       for (const id of referencedIds) footnotes.delete(id);
