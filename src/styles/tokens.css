@@ -1,0 +1,83 @@
+/* INK & SIGNAL — semantic design tokens */
+:root {
+  color-scheme: light;
+  --color-primary: #20242B;
+  --color-secondary: #536779;
+  --color-accent: #C94732;
+  --color-background: #F4F1EA;
+  --color-surface: #FFFFFF;
+  --color-elevated-surface: #FFFFFF;
+  --color-text-primary: #20242B;
+  --color-text-secondary: #59616B;
+  --color-border: #D8D5CE;
+  --color-muted: #626A73;
+  --color-success: #286B52;
+  --color-warning: #8A5A12;
+  --color-error: #B43E35;
+  --color-info: #315F8C;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --text-display: 3.5rem;
+  --text-h1: 2.75rem;
+  --text-h2: 2rem;
+  --text-h3: 1.5rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-label: 0.75rem;
+  --text-code: 0.875rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --border-width: 1px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+  --content-width: 72rem;
+  --reading-width: 44rem;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #F0EEE8;
+  --color-secondary: #A8BAC7;
+  --color-accent: #FF8068;
+  --color-background: #17191C;
+  --color-surface: #202328;
+  --color-elevated-surface: #292D33;
+  --color-text-primary: #F0EEE8;
+  --color-text-secondary: #B8BBC1;
+  --color-border: #41464E;
+  --color-muted: #9CA3AA;
+  --color-success: #79C6A0;
+  --color-warning: #E9B86C;
+  --color-error: #FF8A80;
+  --color-info: #8ABBE8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}
