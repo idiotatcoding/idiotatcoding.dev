@@ -60,3 +60,14 @@ Email Routing, SMTP2GO y Thunderbird se configuran y prueban como una fase separ
 - Actualizar dependencias de forma deliberada y revisar el resultado de CI.
 - No añadir frameworks de interfaz ni dependencias sin una necesidad técnica concreta.
 - No crear una sección de portfolio o proyectos en el sitio.
+
+
+## Publicación editorial
+
+- Los artículos se guardan como archivos Markdown en `src/content/writing/`.
+- La colección se valida en `src/content.config.ts`; los campos obligatorios son `title`, `description` y `pubDate`.
+- `draft: true` excluye una entrada del índice, de la ruta estática y del RSS. Si se omite, el valor predeterminado es `false`; por tanto, no añadir un archivo de artículo hasta que esté listo para publicarse.
+- Los identificadores de archivo generan la ruta `/blog/{id}/`. Las fechas se muestran en inglés y en UTC.
+- Astro procesa los bloques Markdown cercados con su resaltador de sintaxis integrado.
+- El RSS se genera en `/rss.xml`; el sitemap en `/sitemap-index.xml`; `robots.txt` apunta al sitemap.
+- La compilación estática genera las páginas. No existe CMS ni publicación remota.
