@@ -17,12 +17,32 @@ jobs:
   validate:
     name: Type-check and build
     runs-on: ubuntu-latest
+    outputs:
+      articles_changed: ${{ steps.changed.outputs.articles_changed }}
     steps:
       - name: Configure Git object format
         run: git config --global init.defaultObjectFormat sha256
 
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Detect Markdown article changes
+        id: changed
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "articles_changed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- 'src/content/writing/*.md' 'src/content/writing/**/*.md' | grep -q .; then
+            echo "articles_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "articles_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -44,3 +64,54 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 1
+
+  deploy-production:
+    name: Deploy article update to production
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate.outputs.articles_changed == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Download validated static build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: static-site-dist
+          path: dist/
+
+      - name: Verify Cloudflare credentials are present
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret before deploying."
+            exit 1
+          fi
+
+      - name: Validate production deployment configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: "4c28e657eb51e875dce187813413b4cf"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.173.1 deploy --config wrangler.jsonc --dry-run
+
+      - name: Deploy to the custom domain Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: "4c28e657eb51e875dce187813413b4cf"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.173.1 deploy --config wrangler.jsonc
