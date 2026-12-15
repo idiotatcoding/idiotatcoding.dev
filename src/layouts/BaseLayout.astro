@@ -27,9 +27,12 @@ const pageTitle = title === "IDIOT AT CODING" ? title : `${title} — IDIOT AT C
         try {
           const savedTheme = localStorage.getItem("iatc-theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+          const theme = savedTheme === "dark" || savedTheme === "light"
             ? savedTheme
             : prefersDark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('link[rel="icon"]')?.setAttribute("href", theme === "dark" ? "/favicon-dark.svg" : "/favicon.svg");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#17191C" : "#F4F1EA");
         } catch {
           document.documentElement.dataset.theme = "light";
         }
