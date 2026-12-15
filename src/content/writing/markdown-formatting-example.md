@@ -1,4 +1,4 @@
----| Inline code | `code` | Technical terms |
+---
 title: "A Markdown Note: Formatting Without the Fuss"
 description: "A compact example of the Markdown syntax supported by the blog, including headings, emphasis, lists, links, code, tables, and inline footnotes."
 pubDate: 2026-12-15
@@ -72,7 +72,7 @@ const example: Note = {
 | Heading | `## Heading` | Section structure |
 | Bold | `**text**` | Strong emphasis |
 | Link | `[label](https://example.com)` | Navigation |
-| Inline code | `\`code\`` | Technical terms |
+| Inline code | `code` | Technical terms |
 
 ## Links should explain their destination
 
