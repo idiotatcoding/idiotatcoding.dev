@@ -426,11 +426,13 @@ a:hover {
   color: var(--color-text-secondary);
 }
 
+/* Footnotes are quiet inline annotations, visually distinct from blockquotes. */
 .prose .footnote-note {
-  margin-block: -0.5rem 1.5rem;
-  padding: 0.75rem 1rem;
-  border-inline-start: 2px solid var(--color-accent);
-  background: var(--color-surface);
+  margin-block: -0.35rem 1.5rem;
+  padding: 0.65rem 0 0.15rem 0.85rem;
+  border-block-start: 1px dashed var(--color-border);
+  border-inline-start: 2px solid var(--color-border);
+  background: transparent;
   color: var(--color-text-secondary);
   font-size: var(--text-small);
   line-height: var(--leading-small);
