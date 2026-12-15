@@ -37,10 +37,13 @@ jobs:
         run: |
           if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "articles_changed=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- 'src/content/writing/*.md' 'src/content/writing/**/*.md' | grep -q .; then
-            echo "articles_changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "articles_changed=false" >> "$GITHUB_OUTPUT"
+            CHANGED_ARTICLES="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- 'src/content/writing/*.md' 'src/content/writing/**/*.md')"
+            if [ -n "$CHANGED_ARTICLES" ]; then
+              echo "articles_changed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "articles_changed=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Set up Node.js
