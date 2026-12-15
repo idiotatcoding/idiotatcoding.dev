@@ -146,6 +146,254 @@ a:hover {
   line-height: var(--leading-h2);
 }
 
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-h2);
+  text-wrap: balance;
+}
+
+.prose :where(h1) {
+  font-size: clamp(2rem, 5vw, var(--text-h1));
+}
+
+.prose :where(h2) {
+  font-size: var(--text-h2);
+}
+
+.prose :where(h3) {
+  font-size: var(--text-h3);
+}
+
+.prose :where(h4, h5, h6) {
+  margin-block: 1.75rem 0.75rem;
+  font-size: 1rem;
+}
+
+.prose :where(p) {
+  text-wrap: pretty;
+}
+
+.prose :where(strong, b) {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-bold);
+}
+
+.prose :where(em, i) {
+  font-style: italic;
+}
+
+.prose :where(u, ins) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+.prose :where(s, del) {
+  color: var(--color-text-secondary);
+  text-decoration-thickness: 1px;
+}
+
+.prose :where(mark) {
+  padding: 0.08em 0.25em;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  color: var(--color-text-primary);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose :where(small) {
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+}
+
+.prose :where(sub, sup) {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.prose :where(abbr[title]) {
+  cursor: help;
+  text-decoration: underline dotted var(--color-muted);
+  text-underline-offset: 0.2em;
+}
+
+.prose :where(q) {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.prose :where(blockquote) {
+  margin: 1.75rem 0;
+  padding: 0.25rem 1.25rem;
+  border-inline-start: 3px solid var(--color-accent);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.prose :where(blockquote > :first-child) {
+  margin-block-start: 0.5rem;
+}
+
+.prose :where(blockquote > :last-child) {
+  margin-block-end: 0.5rem;
+}
+
+.prose :where(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.prose :where(li) {
+  padding-inline-start: 0.25rem;
+}
+
+.prose :where(li + li) {
+  margin-block-start: 0.35rem;
+}
+
+.prose :where(li > ul, li > ol) {
+  margin-block: 0.5rem;
+}
+
+.prose :where(hr) {
+  margin-block: 2.5rem;
+  border: 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.prose :where(a) {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.prose :where(a:hover) {
+  text-decoration-color: currentColor;
+}
+
+.prose :where(kbd) {
+  display: inline-block;
+  padding: 0.12em 0.45em;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-elevated-surface);
+  color: var(--color-text-primary);
+  font: 500 0.85em/1.5 var(--font-mono);
+  white-space: nowrap;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+.prose :where(samp, var, cite) {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.prose :where(figure) {
+  margin: 2rem 0;
+}
+
+.prose :where(figure img, img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.prose :where(figcaption) {
+  margin-block-start: 0.65rem;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.prose :where(details) {
+  margin-block: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.prose :where(summary) {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.prose :where(details[open] > summary) {
+  margin-block-end: 0.75rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.prose :where(details > :last-child) {
+  margin-block-end: 0;
+}
+
+.prose :where(table) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.prose :where(th, td) {
+  min-width: 7rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose :where(th) {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.prose :where(tbody tr:nth-child(even)) {
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.prose :where(input[type="checkbox"]) {
+  margin-inline-end: 0.45rem;
+  accent-color: var(--color-accent);
+}
+
+.prose :where(pre) {
+  max-width: 100%;
+}
+
+.prose :where(video, audio, iframe) {
+  display: block;
+  max-width: 100%;
+  margin-block: 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+.prose :where(dl) {
+  margin-block: 1.5rem;
+}
+
+.prose :where(dt) {
+  margin-block-start: 1rem;
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.prose :where(dd) {
+  margin-inline-start: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
 .prose .footnote-note {
   margin-block: -0.5rem 1.5rem;
   padding: 0.75rem 1rem;
