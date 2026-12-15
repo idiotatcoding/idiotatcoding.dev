@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you're looking for could not be found."
+>
+  <section class="grid min-h-[65vh] content-center py-20">
+    <p class="font-brand-mono text-sm text-brand-accent">404 / NOT FOUND</p>
+    <h1 class="mt-5 font-brand-display text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">Wrong turn.</h1>
+    <p class="mt-6 max-w-xl text-lg text-brand-text-secondary">
+      This page isn't here. The debugging can wait; let's get you back to something useful.
+    </p>
+    <a class="mt-8 w-fit border-b-2 border-brand-accent pb-1 font-semibold no-underline" href="/">Back to the homepage →</a>
+  </section>
+</BaseLayout>
