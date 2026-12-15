@@ -126,16 +126,16 @@ The disclosure works with the browser's built-in interaction and remains usable 
 
 Markdown image syntax is concise:
 
-![Close-up photograph of an electronic circuit board](https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80)
+![Laptop displaying “hello world” on a wooden desk beside a watch and ceramic vase](/images/laptop-wooden-desk.webp)
 
 For more control over a caption, use semantic HTML:
 
 <figure>
-  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80" alt="Close-up photograph of an electronic circuit board">
-  <figcaption>A close-up view of electronic components on a circuit board.</figcaption>
+  <img src="/images/laptop-wooden-desk.webp" alt="Close-up photograph of an electronic circuit board">
+  <figcaption>A laptop displaying “hello world” sits on a wooden desk beside a watch and a ceramic vase. Photo by Clay Banks on Unsplash.</figcaption>
 </figure>
 
-Replace the example URL with an actual image URL before using it in a published article. Always provide meaningful alternative text.
+The image is stored locally in the repository and served from the site’s public assets. Always provide meaningful alternative text.
 
 ## Links, abbreviations, and references
 
