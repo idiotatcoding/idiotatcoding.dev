@@ -106,7 +106,7 @@ Other useful code-related elements include <samp>Build completed successfully.</
 | Highlight | `<mark>text</mark>` | Highlight a phrase |
 | Keyboard key | `<kbd>Ctrl</kbd>` | Keyboard shortcuts |
 | Disclosure | `<details>` | Expandable content |
-| Inline code | `\`code\`` | Technical terms |
+| Inline code | \`code\` | Technical terms |
 
 Tables can be wide, so on narrow screens they can be scrolled horizontally.
 
@@ -126,16 +126,16 @@ The disclosure works with the browser's built-in interaction and remains usable 
 
 Markdown image syntax is concise:
 
-![Laptop displaying “hello world” on a wooden desk beside a watch and ceramic vase](/images/laptop-wooden-desk.webp)
+![A graffiti-covered restroom wall featuring a painted retro computer displaying a Hello, World console message](/images/code-graffiti-bathroom.webp)
 
 For more control over a caption, use semantic HTML:
 
 <figure>
-  <img src="/images/laptop-wooden-desk.webp" alt="Laptop displaying “hello world” on a wooden desk beside a watch and ceramic vase">
-  <figcaption>A laptop displaying “hello world” sits on a wooden desk beside a watch and a ceramic vase. Photo by Clay Banks on Unsplash.</figcaption>
+  <img src="/images/code-graffiti-bathroom.webp" alt="A graffiti-covered restroom wall featuring a painted retro computer displaying a Hello, World console message">
+  <figcaption>A graffiti-covered restroom turns a retro computer and its “Hello, World” message into street art.</figcaption>
 </figure>
 
-The image is stored locally in the repository and served from the site’s public assets. Always provide meaningful alternative text.
+The optimized image is stored locally in the repository and served from the site's public assets. Always provide meaningful alternative text.
 
 ## Links, abbreviations, and references
 
