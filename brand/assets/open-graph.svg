@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">IDIOT AT CODING — Make things. Break things. Understand things. Repeat.</title>
+  <rect width="1200" height="630" fill="#F4F1EA"/>
+  <path d="M64 64h1072v502H64z" fill="none" stroke="#D8D5CE" stroke-width="2"/>
+  <g fill="#20242B">
+    <rect x="100" y="112" width="12" height="24"/>
+    <rect x="100" y="148" width="12" height="24"/>
+    <text x="132" y="136" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">IDIOT AT CODING</text>
+    <text x="100" y="310" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Make things.</text>
+    <text x="100" y="398" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Break things.</text>
+    <text x="100" y="486" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Understand things.</text>
+  </g>
+  <rect x="114" y="143" width="10" height="10" fill="#C94732"/>
+  <text x="100" y="536" font-family="monospace" font-size="17" letter-spacing="1.5" fill="#536779">FRONTEND · EXPERIMENTS · INTERNET CULTURE</text>
+  <path d="M1050 420v-88h20v68h-20v40h20" fill="none" stroke="#20242B" stroke-width="10" stroke-linecap="square"/>
+  <rect x="1080" y="388" width="16" height="16" fill="#C94732"/>
+</svg>
