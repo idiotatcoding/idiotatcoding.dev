@@ -1,0 +1,22 @@
+---
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Writing", href: "/blog/" },
+] as const;
+---
+
+<header class="border-b border-brand-border">
+  <div class="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-6 px-6 py-5">
+    <a class="flex items-center gap-3 no-underline" href="/" aria-label="IDIOT AT CODING home">
+      <img src="/favicon.svg" width="32" height="32" alt="" />
+      <span class="font-brand-heading text-sm font-bold tracking-[0.12em]">IDIOT AT CODING</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="flex list-none items-center gap-6 p-0 text-sm">
+        {navigation.map((item) => (
+          <li><a href={item.href} class="font-medium">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
