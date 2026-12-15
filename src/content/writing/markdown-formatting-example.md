@@ -1,4 +1,4 @@
----
+---| Inline code | `code` | Technical terms |
 title: "A Markdown Note: Formatting Without the Fuss"
 description: "A compact example of the Markdown syntax supported by the blog, including headings, emphasis, lists, links, code, tables, and inline footnotes."
 pubDate: 2026-12-15
