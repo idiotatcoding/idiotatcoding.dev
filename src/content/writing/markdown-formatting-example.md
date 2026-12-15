@@ -131,7 +131,7 @@ Markdown image syntax is concise:
 For more control over a caption, use semantic HTML:
 
 <figure>
-  <img src="/images/laptop-wooden-desk.webp" alt="Close-up photograph of an electronic circuit board">
+  <img src="/images/laptop-wooden-desk.webp" alt="Laptop displaying “hello world” on a wooden desk beside a watch and ceramic vase">
   <figcaption>A laptop displaying “hello world” sits on a wooden desk beside a watch and a ceramic vase. Photo by Clay Banks on Unsplash.</figcaption>
 </figure>
 
