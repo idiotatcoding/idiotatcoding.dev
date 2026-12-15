@@ -242,8 +242,33 @@ a:hover {
   margin-block-end: 0.5rem;
 }
 
-.prose :where(ul, ol) {
-  padding-inline-start: 1.5rem;
+/* Tailwind Preflight removes native list markers; restore them in article content. */
+.prose :where(ul) {
+  display: block;
+  padding-inline-start: 1.6rem;
+  list-style: disc outside;
+}
+
+.prose :where(ol) {
+  display: block;
+  padding-inline-start: 1.6rem;
+  list-style: decimal outside;
+}
+
+.prose :where(ul ul) {
+  list-style-type: circle;
+}
+
+.prose :where(ul ul ul) {
+  list-style-type: square;
+}
+
+.prose :where(ol ol) {
+  list-style-type: lower-alpha;
+}
+
+.prose :where(ol ol ol) {
+  list-style-type: lower-roman;
 }
 
 .prose :where(li) {
@@ -298,10 +323,17 @@ a:hover {
   margin: 2rem 0;
 }
 
-.prose :where(figure img, img) {
+.prose :where(img) {
+  display: block;
+  width: auto;
   max-width: 100%;
   height: auto;
+  object-fit: contain;
   border-radius: var(--radius-md);
+}
+
+.prose :where(figure img) {
+  margin-inline: auto;
 }
 
 .prose :where(figcaption) {
@@ -417,8 +449,11 @@ a:hover {
 }
 
 .prose .footnote-note a[data-footnote-backref] {
+  display: inline-block;
   margin-inline-start: 0.35rem;
   color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-variant-emoji: text;
   text-decoration: none;
 }
 

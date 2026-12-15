@@ -70,6 +70,21 @@ export default function rehypeInlineFootnotes() {
         const footnote = footnotes.get(id);
         if (!footnote) continue;
 
+        // Keep the backlink as a plain text glyph; some Markdown renderers
+        // include an emoji variation selector that changes its appearance.
+        const normalizeBacklinks = (node: Element): void => {
+          for (const child of node.children) {
+            if (child.type !== "element") continue;
+            if (child.tagName === "a" && child.properties?.dataFootnoteBackref) {
+              child.children = [{ type: "text", value: "↩" }];
+              child.properties.ariaLabel = "Back to footnote reference";
+            } else {
+              normalizeBacklinks(child);
+            }
+          }
+        };
+        normalizeBacklinks(footnote);
+
         notes.push({
           type: "element",
           tagName: "aside",
