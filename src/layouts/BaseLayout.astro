@@ -1,0 +1,34 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title === "IDIOT AT CODING" ? title : `${title} — IDIOT AT CODING`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={Astro.url.href} />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="bg-brand-background text-brand-text">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brand-surface focus:p-3">Skip to content</a>
+    <SiteHeader />
+    <main id="main-content" class="mx-auto w-full max-w-[72rem] px-6">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
