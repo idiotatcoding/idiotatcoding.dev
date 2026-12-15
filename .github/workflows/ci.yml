@@ -18,6 +18,9 @@ jobs:
     name: Type-check and build
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
