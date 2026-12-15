@@ -126,12 +126,8 @@ The disclosure works with the browser's built-in interaction and remains usable 
 
 Markdown image syntax is concise:
 
-![A graffiti-covered restroom wall featuring a painted retro computer displaying a Hello, World console message](https://idiotatcoding.dev/images/code-graffiti-bathroom.webp)
-
-For more control over a caption, use semantic HTML:
-
 <figure>
-  <img src="https://idiotatcoding.dev/images/code-graffiti-bathroom.webp" alt="A graffiti-covered restroom wall featuring a painted retro computer displaying a Hello, World console message" width="800" height="600" loading="lazy" decoding="async">
+  <img src="/images/code-graffiti-bathroom.webp" alt="A graffiti-covered restroom wall featuring a painted retro computer displaying a Hello, World console message" width="800" height="600" loading="lazy" decoding="async">
   <figcaption>A graffiti-covered restroom turns a retro computer and its “Hello, World” message into street art.</figcaption>
 </figure>
 
