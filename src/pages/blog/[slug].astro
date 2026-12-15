@@ -16,13 +16,23 @@ const formattedDate = new Intl.DateTimeFormat("en", {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(entry.data.pubDate);
+const wordCount = entry.body.trim().split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.ceil(wordCount / 220));
+const layoutProps = {
+  title: entry.data.title,
+  description: entry.data.description,
+  type: "article" as const,
+  publishedTime: entry.data.pubDate,
+  tags: entry.data.tags,
+  ...(entry.data.updatedDate ? { modifiedTime: entry.data.updatedDate } : {}),
+};
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout {...layoutProps}>
   <article class="py-16 sm:py-20">
     <a href="/blog/" class="type-label font-brand-mono text-brand-secondary hover:text-brand-accent-text">← Writing</a>
     <header class="mt-10 max-w-[44rem]">
-      <p class="type-caption font-brand-mono text-brand-muted">{formattedDate}</p>
+      <p class="type-caption font-brand-mono text-brand-muted">{formattedDate} · {readingTime} min read</p>
       <h1 class="type-display mt-4">{entry.data.title}</h1>
       <p class="mt-6 text-lg text-brand-text-secondary">{entry.data.description}</p>
       {entry.data.tags.length > 0 && (

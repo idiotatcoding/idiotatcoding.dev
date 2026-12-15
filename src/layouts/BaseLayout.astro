@@ -6,12 +6,24 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  type?: "website" | "article";
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  tags = [],
+} = Astro.props;
 const pageTitle = title === "IDIOT AT CODING" ? title : `${title} — IDIOT AT CODING`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL("/brand/assets/open-graph.svg", Astro.site);
+const dateToIso = (date: Date) => date.toISOString();
 ---
 
 <!doctype html>
@@ -21,16 +33,27 @@ const socialImage = new URL("/brand/assets/open-graph.svg", Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F4F1EA" />
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="IDIOT AT CODING" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="The interrupted cursor, the visual mark of IDIOT AT CODING." />
+    {type === "article" && publishedTime && (
+      <meta property="article:published_time" content={dateToIso(publishedTime)} />
+    )}
+    {type === "article" && modifiedTime && (
+      <meta property="article:modified_time" content={dateToIso(modifiedTime)} />
+    )}
+    {type === "article" && tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="The interrupted cursor, the visual mark of IDIOT AT CODING." />
     <link rel="alternate" type="application/rss+xml" title="IDIOT AT CODING — Writing" href="/rss.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
